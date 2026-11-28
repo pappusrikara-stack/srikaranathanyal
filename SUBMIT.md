@@ -16,7 +16,7 @@ Do these in order.
 - [ ] 10. **Prepare the files for git.** In this folder, run `find . -flags +dataless -not -path '*/node_modules/*'`. If it lists files, they are stored in iCloud and git may hang. In Finder, right-click the project folder, choose "Download Now" if shown, and run the check again. If git still hangs, copy the project to a folder outside Desktop and work from the copy.
 - [ ] 11. **Check for secrets one more time.** Run `grep -rnI 'ser\.[A-Za-z0-9]' . --exclude-dir=node_modules | cut -d: -f1,2`. It prints only file names and line numbers. Look at any match before you go on. Image files need to be checked by eye.
 - [ ] 12. **Make the public GitHub repo** from the `trash-or-treasure/` folder, not the folder above it. Before your first commit, set your git email to your GitHub "noreply" address, and think about what name you want public. Run `git status` before committing. Make sure `node_modules`, `review/`, `.env` and recordings are not listed.
-- [ ] 13. **Fix the repo link.** The footer on the pages in `site/` still points to `#`. Put in the real repo address, then commit and push. Redeploy if the site is live.
+- [x] 13. **Repo link.** The footers in `site/` point to the GitHub repo.
 - [ ] 14. **Test as a stranger.** Open the repo and video in a private window. Read the README and check that the links work and no `[placeholder]` is left without a reason.
 - [ ] 15. **Submit** the way the organizers told you. Include the public repo and the video. Save proof that you submitted.
 - [ ] 16. **Optional bonus:** star Flagsmith on GitHub at https://github.com/Flagsmith/flagsmith.
