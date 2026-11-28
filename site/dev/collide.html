@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="robots" content="noindex">
+<title>Collision check (dev tool)</title>
+<style>body{font:14px/1.5 ui-monospace,Menlo,monospace;margin:20px;color:#13261f;background:#eef2ea}pre{white-space:pre-wrap}</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<h1>Collision check</h1>
+<p>Builds the real meshes off screen, poses them frame by frame and tests them. Nothing is drawn.</p>
+<pre id="out">Running...</pre>
+<script type="module" src="collide.js"></script>
+</body>
+</html>

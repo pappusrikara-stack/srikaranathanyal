@@ -1,0 +1,17 @@
+{
+  "name": "trash-or-treasure-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulated visitors for the sorting_coach experiment. Identities start with sim_.",
+  "scripts": {
+    "dry-run": "node simulate.mjs --dry-run",
+    "simulate": "node simulate.mjs"
+  },
+  "dependencies": {
+    "@flagsmith/nodejs": "^9.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

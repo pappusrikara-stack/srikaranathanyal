@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trash or Treasure? Learn to sort it right in two minutes</title>
+<meta name="description" content="Quick games that teach which bin each item belongs in: Recycle, Compost, Trash or Drop-off.">
+<meta name="theme-color" content="#eef2ea">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23eef2ea'/%3E%3Crect x='10' y='22' width='44' height='32' rx='7' fill='%231f5eff'/%3E%3Crect x='7' y='14' width='50' height='11' rx='5.5' fill='%231546c9'/%3E%3Cpath d='M32 29.5l7 12h-14z' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='9' r='5' fill='%23e2463a'/%3E%3Ccircle cx='18' cy='8' r='3.5' fill='%232e9a4f'/%3E%3C/svg%3E">
+
+<!-- DEPLOY STEP: replace the two absolute URLs below (og:url and og:image) with the live address once it exists, then add the image file. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trash or Treasure? Learn to sort it right in two minutes">
+<meta property="og:description" content="Quick games that teach which bin each item belongs in: Recycle, Compost, Trash or Drop-off.">
+<meta property="og:url" content="https://YOUR-LIVE-URL/">
+<meta property="og:image" content="https://YOUR-LIVE-URL/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="env" aria-hidden="true">
+  <i class="s s1"></i><i class="s s2"></i><i class="puff p1"></i><i class="puff p2"></i><i class="grain"></i>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="arr" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 9A15 15 0 0 1 37 31.5"/><path d="M37 31.5l6.3-3M37 31.5l-.6-7"/>
+    </g>
+    <symbol id="i-recycle" viewBox="0 0 48 48"><use href="#arr"/><use href="#arr" transform="rotate(120 24 24)"/><use href="#arr" transform="rotate(240 24 24)"/></symbol>
+    <symbol id="i-compost" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39C9 20 21 9 40 8c0 19-9 31-27 31"/><path d="M9 39l17-17"/></g></symbol>
+    <symbol id="i-trash" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h28"/><path d="M19 14V8h10v6"/><path d="M14 14l2 27h16l2-27"/><path d="M21 22v12M27 22v12"/></g></symbol>
+    <symbol id="i-dropoff" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v23"/><path d="M15 20l9 9 9-9"/><path d="M8 34v7h32v-7"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <nav aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Trash or Treasure, home">
+      <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect x="10" y="22" width="44" height="32" rx="7" fill="#1f5eff"/><rect x="7" y="14" width="50" height="11" rx="5.5" fill="#1546c9"/><path d="M32 29.5l7 12h-14z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><circle cx="46" cy="8" r="5" fill="#e2463a"/><circle cx="18" cy="7" r="3.5" fill="#2e9a4f"/></svg>
+      <span>Trash or Treasure</span>
+    </a>
+    <ul class="links">
+      <li><a href="play.html">Games</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-sm" href="play.html"><span>Play</span></a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- ============ HERO: a real-time 3D scroll scene ============ -->
+  <section class="hero" id="hero" aria-label="Introduction">
+    <span id="top"></span>
+    <div class="stage">
+      <div class="canvas-wrap"><canvas aria-hidden="true" tabindex="-1"></canvas></div>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <!-- Scroll-driven captions (scrub mode) -->
+      <div class="band b1" data-a="0" data-b="0.24" data-first data-fx="blur">
+        <h1 data-split>Trash or treasure?</h1>
+        <p class="sub">Most things you throw away have a right place to go.</p>
+      </div>
+      <div class="band b2" data-a="0.22" data-b="0.48" data-fx="drift">
+        <h2 data-split data-spread="0.55">A can. A bag. A battery. They all look like trash.</h2>
+      </div>
+      <div class="band b3" data-a="0.46" data-b="0.72" data-fx="punch">
+        <h2 data-split data-spread="0.5">One wrong item can send a whole load of <em>recycling</em> to the <em>landfill.</em></h2>
+      </div>
+      <div class="band b4" data-a="0.70" data-b="1" data-last data-fx="rise" data-ramp="0.06">
+        <h2 data-split data-spread="0.5">Learn to sort it right in two minutes.</h2>
+        <a class="btn cta" href="play.html"><span>Play the sorting game</span></a>
+      </div>
+
+      <!-- Static hero (phones, portrait, reduced motion): the settled frame with its own copy -->
+      <div class="static-copy">
+        <h1>Trash or treasure?</h1>
+        <p>Learn which bin is right in about two minutes.</p>
+        <a class="btn" href="play.html"><span>Play the sorting game</span></a>
+      </div>
+
+      <div class="cue chip" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </div>
+    <noscript><p class="noscript">This site uses a 3D scene and small games, so it needs JavaScript. Learn which bin is right in about two minutes: Recycle, Compost, Trash, or Drop-off.</p></noscript>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <header class="reveal">
+        <p class="kicker rv">Questions</p>
+        <h2 class="rv" id="faq-h">Good questions.</h2>
+      </header>
+      <div class="acc reveal" id="acc">
+        <div class="item rv">
+          <h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1"><span>Why does my town have different rules?</span><i aria-hidden="true"></i></button></h3>
+          <div class="panel" id="a1" role="region" aria-labelledby="q1"><div><p>Every town picks its own recycling and compost programs. This game follows common US curbside programs, so check your local guide for the details.</p></div></div>
+        </div>
+        <div class="item rv">
+          <h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2"><span>Is my data collected?</span><i aria-hidden="true"></i></button></h3>
+          <div class="panel" id="a2" role="region" aria-labelledby="q2"><div><p>Only a random ID and game events. No names, no emails. The ID lives in your browser. The sorting game, Can you sort it?, compares two ways of teaching, so it sends four events: game started, practice finished, final score, and passed or not. The other games send nothing.</p></div></div>
+        </div>
+        <div class="item rv">
+          <h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3"><span>Why compost "if your area collects it"?</span><i aria-hidden="true"></i></button></h3>
+          <div class="panel" id="a3" role="region" aria-labelledby="q3"><div><p>Not every town has a compost pickup. If yours does not, food scraps go in the trash, or in a backyard compost pile if you have one.</p></div></div>
+        </div>
+        <div class="item rv">
+          <h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4"><span>What happens to my score?</span><i aria-hidden="true"></i></button></h3>
+          <div class="panel" id="a4" role="region" aria-labelledby="q4"><div><p>You see it at the end, with the answers and the reasons. In Can you sort it?, your first round also counts as one number under your random ID. Best scores stay in your browser. There is no leaderboard.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-bins" aria-hidden="true"><b class="cbin" style="--c:var(--bin-recycle);--n:0"><i></i><svg><use href="#i-recycle"/></svg></b><b class="cbin" style="--c:var(--bin-compost);--n:1"><i></i><svg><use href="#i-compost"/></svg></b><b class="cbin" style="--c:var(--bin-trash);--n:2"><i></i><svg><use href="#i-trash"/></svg></b><b class="cbin" style="--c:var(--bin-dropoff);--n:3"><i></i><svg><use href="#i-dropoff"/></svg></b></div>
+      <p class="rules">Rules follow common US curbside programs. Check your local guide.</p>
+      <p><a href="play.html">All games</a></p>
+      <p class="built">Built for Toggle Wars. <a href="#">GitHub repo</a></p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

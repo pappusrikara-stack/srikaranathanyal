@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+review/
+*.zip
+*.log
+*.mov
+*.mp4
+.DS_Store
+.claude/
+setup/.experiment-id
+flagsmith.json
+flagsmith.json.bak

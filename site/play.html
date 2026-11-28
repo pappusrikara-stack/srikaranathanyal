@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Games | Trash or Treasure</title>
+<meta name="description" content="Quick games that teach which bin each item belongs in: Recycle, Compost, Trash or Drop-off.">
+<meta name="theme-color" content="#0d1330">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23eef2ea'/%3E%3Crect x='10' y='22' width='44' height='32' rx='7' fill='%231f5eff'/%3E%3Crect x='7' y='14' width='50' height='11' rx='5.5' fill='%231546c9'/%3E%3Cpath d='M32 29.5l7 12h-14z' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linejoin='round'/%3E%3Ccircle cx='46' cy='9' r='5' fill='%23e2463a'/%3E%3Ccircle cx='18' cy='8' r='3.5' fill='%232e9a4f'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/game.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="game-page hub-page night">
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="env" aria-hidden="true">
+  <i class="s s1"></i><i class="s s2"></i><i class="puff p1"></i><i class="puff p2"></i><i class="grain"></i>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="arr" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 9A15 15 0 0 1 37 31.5"/><path d="M37 31.5l6.3-3M37 31.5l-.6-7"/>
+    </g>
+    <symbol id="i-recycle" viewBox="0 0 48 48"><use href="#arr"/><use href="#arr" transform="rotate(120 24 24)"/><use href="#arr" transform="rotate(240 24 24)"/></symbol>
+    <symbol id="i-compost" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39C9 20 21 9 40 8c0 19-9 31-27 31"/><path d="M9 39l17-17"/></g></symbol>
+    <symbol id="i-trash" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h28"/><path d="M19 14V8h10v6"/><path d="M14 14l2 27h16l2-27"/><path d="M21 22v12M27 22v12"/></g></symbol>
+    <symbol id="i-dropoff" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v23"/><path d="M15 20l9 9 9-9"/><path d="M8 34v7h32v-7"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <nav aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Trash or Treasure, home">
+      <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect x="10" y="22" width="44" height="32" rx="7" fill="#1f5eff"/><rect x="7" y="14" width="50" height="11" rx="5.5" fill="#1546c9"/><path d="M32 29.5l7 12h-14z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/><circle cx="46" cy="8" r="5" fill="#e2463a"/><circle cx="18" cy="7" r="3.5" fill="#2e9a4f"/></svg>
+      <span>Trash or Treasure</span>
+    </a>
+    <ul class="links">
+      <li><a href="play.html" aria-current="page">Games</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-sm hub-play" href="sort.html"><span>Play</span></a>
+  </nav>
+</header>
+
+<main id="main" class="arcade hubx hub" tabindex="-1">
+  <div class="reveal">
+  <header class="hub-head">
+    <div>
+      <p class="glabel rv">Trash or Treasure arcade</p>
+      <h1 class="rv">Pick a game.</h1>
+      <p class="rv" id="hub-sub">Five quick games about where things go.</p>
+    </div>
+    <div class="hub-tools rv">
+      <p class="star-total"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5l6 12.9 14 1.8-10.3 9.7 2.7 13.9L24 34.9l-12.4 6.9 2.7-13.9L4 18.2l14-1.8z" stroke-linejoin="round"/></svg><b id="star-total">0</b><span>of 30 stars</span></p>
+      <button type="button" class="ground" id="mute-btn"></button>
+    </div>
+  </header>
+    <div class="hero-row">
+      <article class="tile big rv" data-tone="sort">
+        <div class="gart art-sort" aria-hidden="true">
+          <svg class="arc-path" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M44 150C90 6 250 0 300 120"/></svg>
+          <div class="art-item" data-thumb="sodaCan"></div>
+          <div class="art-row"><b class="cbin" style="--c:var(--bin-recycle);--n:0"><i></i><svg><use href="#i-recycle"/></svg></b><b class="cbin" style="--c:var(--bin-compost);--n:1"><i></i><svg><use href="#i-compost"/></svg></b><b class="cbin" style="--c:var(--bin-trash);--n:2"><i></i><svg><use href="#i-trash"/></svg></b><b class="cbin" style="--c:var(--bin-dropoff);--n:3"><i></i><svg><use href="#i-dropoff"/></svg></b></div>
+        </div>
+        <div class="tbody">
+          <p class="ribbon">Start here</p>
+          <div class="thead"><h2><a href="sort.html" data-sfx>Can you sort it?</a></h2><p class="badge" data-badge="tot_best_sort" data-suffix=" out of 10" data-prefix="Your best: ">New</p></div>
+          <p class="gline">Eight practice items, then ten for your score.</p>
+          <span class="gbtn primary" aria-hidden="true">Play</span>
+        </div>
+      </article>
+      <article class="tile big rv" data-tone="pile">
+        <div class="gart art-pile" aria-hidden="true"><div class="miniheap" id="miniheap"></div></div>
+        <div class="tbody">
+          <p class="ribbon hot">New</p>
+          <div class="thead"><h2><a href="pile.html" data-sfx>Pile Up</a></h2><p class="badge" id="pile-badge">0 of 30 stars</p></div>
+          <p class="gline">Clear the heap before the clock runs out.</p>
+          <ol class="minimap" id="minimap" aria-hidden="true"></ol>
+          <span class="gbtn primary" aria-hidden="true">Play</span>
+        </div>
+      </article>
+    </div>
+    <div class="tile-row">
+      <article class="tile rv" data-tone="rush">
+        <div class="gart art-rush" aria-hidden="true"><div class="belt"><i class="cleats"></i></div><div class="riders"><b data-thumb="bananaPeel"></b><b data-thumb="glassJar"></b><b data-thumb="batteryAA"></b></div></div>
+        <div class="tbody">
+          <div class="thead"><h2><a href="rush.html" data-sfx>Belt Rush</a></h2><p class="badge" data-badge="tot_best_rush">New</p></div>
+          <p class="gline">Items ride the belt. Sort each one before it falls off the end.</p>
+          <span class="gbtn" aria-hidden="true">Play</span>
+        </div>
+      </article>
+      <article class="tile rv" data-tone="bon">
+        <div class="gart art-bon" aria-hidden="true"><b class="cbin big" style="--c:var(--bin-compost);--n:0"><i></i><svg><use href="#i-compost"/></svg></b><span class="bubble">?</span><span class="yn-pill y">Yes</span><span class="yn-pill n">No</span></div>
+        <div class="tbody">
+          <div class="thead"><h2><a href="binornot.html" data-sfx>Bin or Not</a></h2><p class="badge" data-badge="tot_best_binornot">New</p></div>
+          <p class="gline">One item, one bin. Yes or no? You have 45 seconds.</p>
+          <span class="gbtn" aria-hidden="true">Play</span>
+        </div>
+      </article>
+      <article class="tile rv" data-tone="odd">
+        <div class="gart art-odd" aria-hidden="true"><div class="quad"><b data-thumb="waterBottle"></b><b data-thumb="cardboardBox"></b><b data-thumb="foamBox"></b><b data-thumb="wineBottle"></b></div></div>
+        <div class="tbody">
+          <div class="thead"><h2><a href="odd.html" data-sfx>Odd One Out</a></h2><p class="badge" data-badge="tot_best_odd">New</p></div>
+          <p class="gline">Three of these go in the same bin. Find the one that doesn't.</p>
+          <span class="gbtn" aria-hidden="true">Play</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-bins" aria-hidden="true"><b class="cbin" style="--c:var(--bin-recycle);--n:0"><i></i><svg><use href="#i-recycle"/></svg></b><b class="cbin" style="--c:var(--bin-compost);--n:1"><i></i><svg><use href="#i-compost"/></svg></b><b class="cbin" style="--c:var(--bin-trash);--n:2"><i></i><svg><use href="#i-trash"/></svg></b><b class="cbin" style="--c:var(--bin-dropoff);--n:3"><i></i><svg><use href="#i-dropoff"/></svg></b></div>
+      <p class="rules">Rules follow common US curbside programs. Check your local guide.</p>
+      <p><a href="play.html">All games</a></p>
+      <p class="built">Built for Toggle Wars. <a href="#">GitHub repo</a></p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/hub.js"></script>
+</body>
+</html>
