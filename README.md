@@ -7,6 +7,7 @@ Built for Toggle Wars (WeMakeDevs x Flagsmith), Track 1.
 - Live demo: `[link coming soon]`
 - Demo video: `[link coming soon]`
 - The experiment write-up: [EXPERIMENT.md](EXPERIMENT.md)
+- Results on **simulated traffic** (2,000 simulated visitors, 0 real players): 41.8% passed with the guide and 61.8% with instant feedback. We programmed the odds, so this tests the setup, not which way teaches better.
 
 ## The games
 
@@ -85,6 +86,7 @@ The site stores one random ID in your browser (`tot_visitor_id`). It collects th
 
 ```
 trash-or-treasure/
+  docs/                  screenshot of the Flagsmith results
   site/                  the website (static files)
     dev/collide.html     checks that 3D items never pass through bins or lids
   tools/                 checks for the item pool, the pile layout and which pages load the experiment

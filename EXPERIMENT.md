@@ -41,7 +41,7 @@ After the final round everyone sees their score and every answer with its reason
 - Players get different items, so some rounds are harder than others. The fixed number of tricky items limits this but does not remove it. Some items also come up more often than others, in the same way for both versions.
 - The site also has four other games that show the right bins. They send nothing, but a player who plays them first may already know some answers. This applies to both versions equally, and may shrink the gap between them.
 - Only the first live round started in a browser is counted. Clearing browser data or switching browsers gets around this.
-- Items became random on Nov 28, 2026, before the site was published. The flag, events and metric did not change. The simulated visitors were sent before this change. The simulator does not use items, so its programmed odds are unchanged.
+- Items became random on Nov 28, 2026, before the site was published. The flag, events and metric did not change. The simulator does not use items, so its programmed odds are unchanged.
 
 ## Flag and events
 
@@ -88,7 +88,7 @@ Working:
 - (1.383 + 0.585)^2 = 3.871
 - 3.871 / 0.17^2 = 3.871 / 0.0289 = 133.9
 
-**About 134 players per arm, so about 268 in total.** The simulator defaults to 400 visitors (about 200 per arm), which clears this.
+**About 134 players per arm, so about 268 in total.** The results below use 2,000 simulated visitors, which is well above this.
 
 Flagsmith has its own floor. It shows "collecting data" until each arm has at least 50 identities and 5 conversions. Flagsmith uses a Bayesian engine, so its win probability is not the same thing as the frequentist power calculation above. We use the calculation to plan how much traffic to collect, and Flagsmith to read the result.
 
@@ -104,28 +104,30 @@ A simulated winner only reflects the odds we typed in. It shows that the pipelin
 
 ## Results
 
-### Simulator's local tally (SIMULATED TRAFFIC)
+**All traffic here is SIMULATED: 2,000 simulated visitors and 0 real players.**
 
-On Nov 27, 2026 the simulator sent 400 simulated visitors. These are **the script's own counts of what it sent. They are not results computed by Flagsmith.**
+These are Flagsmith's results for the experiment `sorting_coach_v2` (flag `sorting_coach`), as of Nov 29, 2026, 01:10 UTC (Nov 28 in US Central time).
 
-| Version | Simulated visitors | Passed final round | Pass share | Programmed odds |
-| --- | --- | --- | --- | --- |
-| `control` | 187 | 90 | 48.1% | 45% |
-| `instant_feedback` | 213 | 128 | 60.1% | 62% |
+![Flagsmith experiment results](docs/flagsmith-results.png)
 
-The higher share for instant feedback only reflects the odds we programmed. It does not show that instant feedback teaches better. We have no real-player results.
+| Version | Exposures | Passed final round | Programmed odds |
+| --- | --- | --- | --- |
+| `control` | 987 | 41.8% | 45% |
+| `instant_feedback` | 1,013 | 61.8% | 62% |
 
-### Flagsmith results
+- **Lift versus control:** +47.7%. This is a relative lift. In percentage points, the gap is 20.0 (41.8% to 61.8%).
+- **95% credible interval for the lift:** 34.7% to 60.7%.
+- **Chance to be best:** over 99% for `instant_feedback`, under 1% for `control`.
 
-Flagsmith's computed results were not available when the tally above was added. Fill this in only from the Flagsmith results page.
+**Check against the simulator.** We sent a test run of 150 and then a run of 1,850. The script counted 413 of 987 passing in `control` and 626 of 1,013 in `instant_feedback`. Flagsmith's exposures and pass rates match these counts.
 
-- Screenshot of the Flagsmith results page: `[placeholder]`
-- Traffic mix: `[N real players, N simulated visitors]`
-- Primary metric, control: `[x%]`. Instant feedback: `[y%]`
-- Lift versus control: `[placeholder]`
-- 95% credible interval: `[placeholder]`
-- Chance to beat control: `[placeholder]`
-- Decision: `[roll out instant feedback / keep the guide / keep testing]`
+**What this shows.** The flag, exposures, events, metric and Flagsmith's analysis work together. **It does not show that instant feedback teaches better.** We programmed the odds, so the winner is the one we built into the traffic.
+
+**Decision:** do not roll out a winner based on simulated traffic. Keep testing with real players.
+
+### The first experiment
+
+We started a first experiment on the same flag on Nov 27 and sent 400 simulated visitors to it. When we checked on Nov 28, its results screen showed no data. We did not find the cause. We made a second experiment, `sorting_coach_v2`, and sent new traffic. None of the 400 are in the numbers above.
 
 ## What we would do next
 
